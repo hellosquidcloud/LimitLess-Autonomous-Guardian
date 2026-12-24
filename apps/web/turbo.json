@@ -1,0 +1,20 @@
+{
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "e2e:ci": {
+      "dependsOn": [
+        "web#deployment"
+      ],
+      "tags": [
+        "ci",
+        "ci:oidc:deployments"
+      ],
+      "passThroughEnv": [
+        "VERCEL_DEPLOYMENT_URLS"
+      ],
+      "cache": false
+    }
+  }
+}

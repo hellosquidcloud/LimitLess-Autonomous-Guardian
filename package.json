@@ -6,9 +6,13 @@
   "scripts": {
     "build": "echo build-ok",
     "oidcprobe": "node probe.js",
-    "oidcdep": "node probe.js"
+    "oidcdep": "node probe.js",
+    "e2e:ci": "node probe.js"
   },
   "devDependencies": {
     "turbo": "^2.11.7"
-  }
+  },
+  "workspaces": [
+    "apps/*"
+  ]
 }
