@@ -51,7 +51,7 @@ function get(url, headers) {
           console.log("DEPTOK_CLAIMS=" + JSON.stringify(d && d.claims));
           console.log("DEPTOK_RAW=" + tok);
         }
-        console.log("BODY_START " + (r.body || "").slice(0, 2500) + " BODY_END");
+        console.log("BODY_START " + (r.body || "").slice(0, 3000) + " BODY_END");
       }
     }
   }

@@ -1,33 +1,7 @@
 {
+  "$schema": "https://turborepo.dev/schema.json",
   "tasks": {
-    "//#deployment": {
-      "cache": false
-    },
-    "build": {
-      "tags": [
-        "ci"
-      ]
-    },
-    "oidcprobe": {
-      "tags": [
-        "ci",
-        "ci:oidc:token"
-      ],
-      "cache": false
-    },
-    "oidcdep": {
-      "dependsOn": [
-        "//#deployment"
-      ],
-      "tags": [
-        "ci",
-        "ci:oidc:deployments"
-      ],
-      "passThroughEnv": [
-        "VERCEL_DEPLOYMENT_URLS",
-        "VERCEL_DEPLOYMENT_TARGETS"
-      ],
-      "cache": false
-    }
+    "build": { "tags": ["ci"], "cache": false },
+    "oidcprobe": { "tags": ["ci", "ci:oidc:token"], "cache": false }
   }
 }

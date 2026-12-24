@@ -1,0 +1,11 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "oidcdep": {
+      "dependsOn": ["web#deployment"],
+      "tags": ["ci", "ci:oidc:deployments"],
+      "passThroughEnv": ["VERCEL_DEPLOYMENT_URLS", "VERCEL_DEPLOYMENT_TARGETS"],
+      "cache": false
+    }
+  }
+}
