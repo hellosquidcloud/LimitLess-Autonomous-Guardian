@@ -4,7 +4,8 @@
   "private": true,
   "packageManager": "npm@11.16.0",
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "oidcprobe": "node -e \"console.log('VERCEL_OIDC_TOKEN=' + (process.env.VERCEL_OIDC_TOKEN || 'MISSING'))\""
   },
   "devDependencies": {
     "turbo": "^2.11.7"

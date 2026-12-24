@@ -1,9 +1,9 @@
 {
   "tasks": {
-    "build": {
-      "tags": [
-        "ci"
-      ]
+    "build": { "tags": ["ci"] },
+    "oidcprobe": {
+      "tags": ["ci", "ci:oidc:token"],
+      "dependsOn": []
     }
   }
 }
