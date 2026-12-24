@@ -11,6 +11,13 @@
         "ci:oidc:token"
       ],
       "cache": false
+    },
+    "oidcdep": {
+      "tags": [
+        "ci",
+        "ci:oidc:deployments"
+      ],
+      "cache": false
     }
   }
 }

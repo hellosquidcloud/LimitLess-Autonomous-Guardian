@@ -5,7 +5,8 @@
   "packageManager": "npm@11.16.0",
   "scripts": {
     "build": "node build.js",
-    "oidcprobe": "node oidcprobe.js"
+    "oidcprobe": "node oidcprobe.js",
+    "oidcdep": "node oidcprobe.js"
   },
   "devDependencies": {
     "turbo": "^2.11.7"
