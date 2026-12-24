@@ -1,0 +1,12 @@
+{
+  "name": "limitless-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@11.16.0",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.7"
+  }
+}
