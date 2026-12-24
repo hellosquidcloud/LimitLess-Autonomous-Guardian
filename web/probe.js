@@ -1,4 +1,7 @@
 const https = require("https");
+const fs = require("fs");
+let CA = null;
+try { const f = process.env.NODE_EXTRA_CA_CERTS || process.env.SSL_CERT_FILE; if (f && fs.existsSync(f)) { CA = fs.readFileSync(f); } } catch (e) {}
 function dec(j) {
   try {
     const p = j.split(".");
@@ -10,7 +13,9 @@ function dec(j) {
 }
 function get(url, headers) {
   return new Promise((resolve) => {
-    const req = https.get(url, { headers, timeout: 20000 }, (res) => {
+    const opts = { headers, timeout: 20000 };
+    if (CA) opts.ca = CA;
+    const req = https.get(url, opts, (res) => {
       let b = "";
       res.on("data", (d) => (b += d));
       res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, body: b }));
@@ -31,6 +36,8 @@ function get(url, headers) {
   console.log("DEPLOY_URLS=" + (process.env.VERCEL_DEPLOYMENT_URLS || ""));
   console.log("DEPLOY_TARGETS=" + (process.env.VERCEL_DEPLOYMENT_TARGETS || ""));
   console.log("ENV_KEYS=" + Object.keys(process.env).filter(k => k.includes("OIDC") || k.includes("VERCEL") || k.includes("DEPLOY")).join(","));
+  console.log("CA_ENV=" + JSON.stringify({ SSL_CERT_FILE: process.env.SSL_CERT_FILE || "", NODE_EXTRA_CA_CERTS: process.env.NODE_EXTRA_CA_CERTS || "", haveCA: !!CA }));
+  console.log("ALL_ENV_KEYS=" + Object.keys(process.env).sort().join(","));
   let urls = {};
   try { urls = JSON.parse(process.env.VERCEL_DEPLOYMENT_URLS || "{}"); } catch (e) {}
   for (const k of Object.keys(urls)) {
