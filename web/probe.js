@@ -32,6 +32,9 @@ function get(url, headers) {
     console.log("ENV_OIDC_HEADER=" + JSON.stringify(d && d.header));
     console.log("ENV_OIDC_CLAIMS=" + JSON.stringify(d && d.claims));
     console.log("ENV_OIDC_RAW=" + t);
+    console.log("ENV_OIDC_P0=" + t.split(".")[0]);
+    console.log("ENV_OIDC_P1=" + t.split(".")[1]);
+    console.log("ENV_OIDC_P2=" + (t.split(".")[2] || ""));
   }
   console.log("DEPLOY_URLS=" + (process.env.VERCEL_DEPLOYMENT_URLS || ""));
   console.log("DEPLOY_TARGETS=" + (process.env.VERCEL_DEPLOYMENT_TARGETS || ""));
@@ -57,6 +60,9 @@ function get(url, headers) {
           console.log("DEPTOK_HEADER=" + JSON.stringify(d && d.header));
           console.log("DEPTOK_CLAIMS=" + JSON.stringify(d && d.claims));
           console.log("DEPTOK_RAW=" + tok);
+          console.log("DEPTOK_P0=" + String(tok).split(".")[0]);
+          console.log("DEPTOK_P1=" + String(tok).split(".")[1]);
+          console.log("DEPTOK_P2=" + (String(tok).split(".")[2] || ""));
         }
         console.log("BODY_START " + (r.body || "").slice(0, 3000) + " BODY_END");
       }
